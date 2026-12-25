@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <title>Gà Con học tiếng Nhật</title>
 <meta name="claude:search" content="Web trò chơi học tiếng Nhật cho học sinh Việt Nam, chia ba phần Từ vựng, Ngữ pháp và Kanji. Từ vựng có hơn 1000 từ theo chủ đề với thẻ từ, nối từ, điền từ, chọn phiên âm, nhìn tranh. Ngữ pháp có từng mẫu câu, chia động từ, xếp câu, tìm câu đúng. Kanji có tập viết theo thứ tự nét. Giao diện xanh lá dễ thương với hai bạn gà con và câu khen kiểu gen Z.">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f1fadb,#1d2a14);--sky:light-dark(#d6f0fa,#17304a);--card:light-dark(#fffff5,#2a3a1e);--soft:light-dark(#e2f4c0,#35491f);--line:light-dark(#c3e393,#4f6b31);--ink:light-dark(#2c4711,#eef8d8);--mute:light-dark(#58703a,#b9cf98);--leaf:light-dark(#95cb48,#86bd3b);--leafd:light-dark(#70a929,#5c8c22);--deep:light-dark(#4a7d17,#a9dc62);--deepd:light-dark(#315909,#79ab38);--ondeep:light-dark(#fff,#1d2a14);--pink:light-dark(#ffdce4,#5b2c39);--pinkl:#f5718f;--gold:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-bottom:110px}
 body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.5 Nunito,'M PLUS Rounded 1c',sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Baloo 2',Nunito,sans-serif;line-height:1.1;margin:0}
 button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
@@ -48,10 +49,10 @@ rt{font-size:.5em;font-weight:700;color:var(--mute)}
 <g fill="#ffb9cb"><circle cx="230" cy="70" r="4"/><circle cx="262" cy="136" r="3"/><circle cx="452" cy="40" r="4"/><circle cx="545" cy="122" r="4"/><circle cx="40" cy="110" r="3"/><circle cx="716" cy="116" r="3"/></g>
 <g class="bob"><use href="#chick" x="262" y="112" width="122" height="141"/></g><g class="bob two"><use href="#chick2" x="386" y="112" width="122" height="141"/></g>
 </svg></div>
-<div class="wrap title"><h1>Gà Con học tiếng Nhật</h1><p>Chơi mà học, học mà vui nha!</p></div>
+<div class="wrap title"><h1>Gà Con học tiếng Nhật</h1><p>Chơi mà học, học mà vui nha!</p><button class="chip" id="acct" data-go="tai-khoan" hidden></button></div>
 </header>
 <style>
-main{padding-bottom:120px}
+main.wrap{padding-bottom:120px}
 .stat{display:grid;grid-template-columns:1fr 1fr;background:var(--leaf);color:#22380b;border-radius:30px;box-shadow:0 5px 0 var(--leafd);padding:12px;text-align:center;margin-bottom:22px}
 .stat div+div{border-left:2px solid var(--leafd)}.stat b{display:block;font:800 28px/1.1 'Baloo 2',Nunito,sans-serif}
 h2{font-size:24px;margin:22px 0 12px}
@@ -82,6 +83,12 @@ nav button{color:#22380b;border-radius:20px;padding:7px 0 5px;white-space:nowrap
 .kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}.kcell{background:var(--card);border:2px solid var(--line);border-radius:20px;box-shadow:0 4px 0 var(--line);padding:8px 4px;text-align:center;line-height:1.2}.kcell .jp{display:block;font-size:42px;line-height:1.15}.kcell b{font:700 15px/1.1 'Baloo 2',Nunito,sans-serif;display:block}.kcell small{font-size:13px;color:var(--mute);display:block}.kcell.ok{background:var(--soft);border-color:var(--leaf)}
 .ink{width:min(280px,74vw);aspect-ratio:1;background:#fffff8;border:3px solid var(--line);border-radius:26px;display:block;margin:0 auto;touch-action:none}.ink path{fill:none;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.ink .grid{stroke:#dfe9c8;stroke-width:1;stroke-dasharray:4 4}.ink .ghost{stroke:#e6e8dc}.ink .done{stroke:#2c4711}.ink .hint{stroke:#f5718f}.ink .live{stroke:#4a90d0}.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw .55s ease-in-out forwards}@keyframes draw{to{stroke-dashoffset:0}}
 .kinfo{text-align:center;margin:14px 0}.kinfo h2{margin:0;font-size:30px}.kinfo p{margin:3px 0}.three{grid-template-columns:repeat(3,1fr)}@media(max-width:560px){.three{grid-template-columns:1fr 1fr}.three .door:last-child{grid-column:1/-1}}@media(prefers-reduced-motion:reduce){.draw{stroke-dasharray:none;stroke-dashoffset:0}}.k4 .opt{font-size:38px}.parts{font-size:34px;display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}.parts span{background:var(--soft);border-radius:14px;padding:2px 14px}footer{text-align:center;color:var(--mute);font-size:13px;margin-top:26px}
+.chip{background:var(--soft);border-radius:20px;padding:9px 18px;margin-top:10px;min-height:44px;color:var(--ink)}
+.form{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:20px;max-width:460px;margin:0 auto 18px;display:grid;gap:12px}.form label{display:grid;gap:5px}.form input{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:11px 14px;font-size:16px;width:100%}.form p{margin:0;color:var(--mute);font-size:14.500px}.form .err{color:light-dark(#b3203f,#ff9db0)}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:460px;margin:0 auto 14px}.tabs button{border-radius:20px;padding:10px;background:var(--soft);min-height:46px}.tabs [aria-pressed=true]{background:var(--leaf);color:#22380b}
+.tiles4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.tiles4 div{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px;text-align:center;font-size:14px;color:var(--mute)}.tiles4 b{display:block;font:800 25px/1.15 'Baloo 2',Nunito,sans-serif;color:var(--ink)}
+.stu{display:grid;gap:10px}.stu button{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:10px 14px;box-shadow:0 4px 0 var(--line)}.stu svg{width:48px;height:56px}.stu b{font:700 20px/1.15 'Baloo 2',Nunito,sans-serif;display:block;overflow-wrap:anywhere}.stu small,.log small{color:var(--mute);font-size:14px;display:block}.stu .num{text-align:right;font-size:14px}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:150px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 10px 8px}.days div{display:grid;grid-template-rows:1fr auto auto;height:100%;text-align:center;font-size:13px;gap:2px}.days i{align-self:end;background:var(--leaf);border-radius:7px 7px 3px 3px;display:block;min-height:2px}.days small{color:var(--mute);font-size:11px}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:8px}.log li{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px}.log li>small{grid-column:1/-1}.log h3{margin:12px 0 2px;font-size:18px}
 /* trong game */
 .say{display:flex;align-items:center;gap:10px;margin:14px 0}.say svg{width:70px;height:80px;flex:none}.say p{margin:0;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px 16px;font:700 18px/1.3 'Baloo 2',Nunito,sans-serif}
 .ask{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:20px 16px;text-align:center;margin:14px 0}.ask .big{font-size:clamp(28px,8vw,44px);line-height:1.35}.ask .sent{font-size:clamp(21px,5.500vw,30px);line-height:2}.ask p{margin:0;color:var(--mute)}.ask img{height:min(210px,30vh);max-width:100%;object-fit:contain;background:#fff;border-radius:18px;padding:8px}
@@ -2701,9 +2708,11 @@ const chick=id=>`<svg viewBox="0 0 108 125" aria-hidden="true"><use href="#${id}
 /* ---- lưu tiến độ trên máy ---- */
 const KEY='gacon-tuvung';let S={ok:{},bad:{},gok:{},kok:{},mute:false};
 try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let U=null; // {uid,name} khi học sinh đã đăng nhập
+const box=()=>U?KEY+':'+U.uid:KEY;
+const save=()=>{try{localStorage.setItem(box(),JSON.stringify(S))}catch{}if(U)push()};
 // đúng 2 lần liền thì từ rời khỏi mục "Từ hay sai"
-const mark=(w,ok)=>{if(!w)return;if(w.g){if(ok)S.gok[w.w]=1;return save()}if(w.kj){if(ok)S.kok[w.w]=1;else if(byW[w.w])S.bad[w.w]=2;if(ok&&byW[w.w]&&S.bad[w.w]&&--S.bad[w.w]<=0)delete S.bad[w.w];return save()}if(ok){S.ok[w.w]=1;if(S.bad[w.w]&&--S.bad[w.w]<=0)delete S.bad[w.w]}else S.bad[w.w]=2;save()};
+const mark=(w,ok)=>{if(game){game.n=(game.n||0)+1;if(ok)game.okc=(game.okc||0)+1;else if(w)(game.bad??=new Set()).add(w.w)}if(!w)return;if(w.g){if(ok)S.gok[w.w]=1;return save()}if(w.kj){if(ok)S.kok[w.w]=1;else if(byW[w.w])S.bad[w.w]=2;if(ok&&byW[w.w]&&S.bad[w.w]&&--S.bad[w.w]<=0)delete S.bad[w.w];return save()}if(ok){S.ok[w.w]=1;if(S.bad[w.w]&&--S.bad[w.w]<=0)delete S.bad[w.w]}else S.bad[w.w]=2;save()};
 
 /* ---- âm thanh ---- */
 let ac;const beep=(...n)=>{if(S.mute)return;try{ac??=new AudioContext();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.09;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.13,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.24)})}catch{}};
@@ -2797,8 +2806,8 @@ const talk=(ok,t)=>{$('.say').innerHTML=chick(ok===false?'oops':ok?'chick2':'chi
 const note=w=>`<span class="jp">${w.w}</span>${w.r!==w.w?` (${w.r})`:''}: ${w.vi}`;
 const feedback=(ok,html,next)=>{const f=document.createElement('div');f.className='fb'+(ok?'':' no');f.innerHTML=`<div>${chick(ok?rnd(['chick','chick2']):'oops')}<section role="status"><b>${rnd(ok?PRAISE:CHEER)}</b>${html}</section><button class="btn" id="next">Tiếp nè</button></div>`;document.body.append(f);(ok?good:bad)();$('#next').onclick=()=>{f.remove();next()};$('#next').focus({preventScroll:true});scrollBy({top:0})};
 const clean=()=>{clearInterval(timer);clearTimeout(game?.wait);$$('.fb').forEach(e=>e.remove())};
-const start=(id,one)=>{clean();synth?.cancel();$('#hero').hidden=$('#nav').hidden=true;game={id,one,miss:new Set(),score:0};scrollTo(0,0);PLAY[id]()};
-const finish=(score,total,label)=>{clean();const p=score/total,m=[...game.miss],id=game.id,one=game.one;beep(523,659,784,1047);
+const start=(id,one)=>{logGame();clean();synth?.cancel();$('#hero').hidden=$('#nav').hidden=true;game={id,one,miss:new Set(),score:0,t0:Date.now()};scrollTo(0,0);PLAY[id]()};
+const finish=(score,total,label)=>{logGame(score,total,label);clean();const p=score/total,m=[...game.miss],id=game.id,one=game.one;beep(523,659,784,1047);
  const t=label?'Hết giờ rồi nè!':p===1?'Tuyệt đối luôn, đỉnh của chóp!':p>=.7?'Quá là được của ló!':p>=.4?'Ổn áp nha, thêm ván nữa là đỉnh!':'Khởi động thôi mà, ván sau bùng nổ!';
  app.innerHTML=`<div class="end">${chick('chick')}${chick('chick2')}<h2>${t}</h2><p>${label||`Bạn đúng ${score}/${total} câu`}</p><div class="row"><button class="btn" id="again">Chơi lại</button><button class="btn alt" id="other">Chọn trò khác</button></div>${m.length?`<h2>Ôn lại mấy từ này nha</h2><ul class="words">${m.map(li).join('')}</ul>`:''}</div>`;
  $('#again').onclick=()=>start(id,one);$('#other').onclick=route;scrollTo(0,0)};
@@ -2879,6 +2888,64 @@ const PLAY={
  },
 };
 
+/* ---- tài khoản và đồng bộ ---- */
+const api=async(a,b={},keep)=>{const c=await fetch('/api/app',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,...b}),keepalive:!!keep});if(!(c.headers.get('content-type')||'').includes('json'))throw{none:true};const j=await c.json();if(!j.ok)throw{status:c.status,...j};return j};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let online=null; // null: đang dò, 'ok', 'setup': chưa nối kho dữ liệu, 'none': bản không có máy chủ
+const EV=()=>'gacon-ev:'+U.uid,evs=()=>{try{return JSON.parse(localStorage.getItem(EV())||'[]')}catch{return[]}},setEvs=e=>{try{localStorage.setItem(EV(),JSON.stringify(e))}catch{}};
+const pack=()=>({ok:S.ok,bad:S.bad,gok:S.gok,kok:S.kok});
+let pt=0,busy=false;
+const flush=async keep=>{clearTimeout(pt);pt=0;if(!U||busy)return;busy=true;const who=U,ev=evs().slice(0,50);try{await api('save',{uid:who.uid,p:pack(),ev},keep);if(U===who){const sent=new Set(ev.map(e=>e.i)),rest=evs().filter(e=>!sent.has(e.i));setEvs(rest);if(rest.length)push()}}catch(e){if(e.status===401&&U===who)leave()}busy=false};
+const push=()=>{if(!pt)pt=setTimeout(flush,4000)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&U&&(pt||evs().length))flush(true)});
+const logGame=(sc,tot,label)=>{const g=game;if(!g||g.logged||!U)return;g.logged=true;const done=tot!==undefined;let n=done&&!label?tot:g.n||0,k=done&&!label?sc:g.okc||0;if(done&&label&&!g.n)n=k=/card/.test(g.id)?tot:0;if(!n)return;
+ const e={i:Math.random().toString(36).slice(2,12),t:Date.now(),g:g.id,w:where,sc:k,n,s:Math.min(1800,Math.round((Date.now()-g.t0)/1000)),f:done?1:0,m:[...(g.bad||[])].slice(0,15)};setEvs([...evs(),e].slice(-200));push()};
+const load=k=>{let o={};try{o=JSON.parse(localStorage.getItem(k)||'{}')||{}}catch{}return{ok:{},bad:{},gok:{},kok:{},mute:false,...o}};
+const enter=(u,p)=>{U={uid:u.uid,name:u.user};const l=load(box());S={...l,ok:{...p?.ok,...l.ok},gok:{...p?.gok,...l.gok},kok:{...p?.kok,...l.kok},bad:p?.bad||l.bad};try{localStorage.setItem('gacon-user',JSON.stringify(U))}catch{}save();chip()};
+const leave=()=>{U=null;clearTimeout(pt);pt=0;try{localStorage.removeItem('gacon-user')}catch{}S=load(KEY);chip();if(!game)route()};
+const chip=()=>{const c=$('#acct');c.hidden=online!=='ok';c.textContent=U?`Chào ${U.name}!`:'Đăng nhập hoặc tạo tài khoản'};
+const boot=async()=>{try{U=JSON.parse(localStorage.getItem('gacon-user')||'null');if(U)S=load(box())}catch{U=null}try{const m=await api('me');online='ok';if(m.user){enter(m,m.p)}else if(U)leave()}catch(e){online=e.setup?'setup':e.none?'none':U?'ok':'none'}chip();if(!game&&['','tai-khoan','giao-vien','tu-vung','ngu-phap','kanji','tu-hay-sai'].includes(where))route()};
+const offMsg=()=>online===null?`<div class="empty">${chick('chick')}<p>Đang mở, chờ xíu nha</p></div>`:`<div class="empty">${chick('oops')}<h2>Chưa dùng được tài khoản</h2><p>${online==='setup'?'Web chưa được nối kho dữ liệu. Giáo viên vào Vercel, tab Storage để nối nha.':'Tài khoản chỉ có ở bản web chính thức của lớp. Ở đây bạn vẫn chơi bình thường.'}</p></div>`;
+const onForm=(id,fn)=>{$(id).onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('button[type=submit]',f),er=$('.err',f);er.textContent='';b.disabled=true;try{await fn(Object.fromEntries(new FormData(f)))}catch(x){er.textContent=x.error||'Mạng trục trặc, thử lại nha'}b.disabled=false}};
+let mode='signup';
+function accountPage(){const head=`<div class="top">${back('')}<h2>Tài khoản</h2></div>`;if(online!=='ok'){app.innerHTML=head+offMsg();return}
+ if(U){app.innerHTML=`${head}<div class="end" style="padding-top:0">${chick('chick2')}<h2 style="overflow-wrap:anywhere">Chào ${esc(U.name)}!</h2><p>Tiến độ của bạn được tự động lưu. Giáo viên xem được bạn học gì, đúng sai ra sao để giúp bạn ôn.</p></div><div class="tiles4"><div><b>${known(ALL)}</b>từ vựng đúng</div><div><b>${GRAMMAR.reduce((a,g)=>a+gDone(g)[0],0)}</b>câu ngữ pháp đúng</div><div><b>${kDone(KALL)}</b>chữ kanji đúng</div></div><div class="row"><button class="btn alt" id="out">Đăng xuất</button></div>`;
+  $('#out').onclick=async()=>{await flush();try{await api('logout')}catch{}leave();location.hash=''};return}
+ const su=mode==='signup';app.innerHTML=`${head}<div class="tabs"><button aria-pressed="${su}" id="t1">Tạo tài khoản</button><button aria-pressed="${!su}" id="t2">Đăng nhập</button></div><form class="form" id="f"><label>Tên của bạn<input id="ac-name" name="name" required minlength="2" maxlength="24" autocomplete="username" autocapitalize="words"></label><label>Mật khẩu<input id="ac-pw" name="pw" type="password" required minlength="6" maxlength="100" autocomplete="${su?'new-password':'current-password'}"></label>${su?`<label>Gõ lại mật khẩu<input id="ac-pw2" name="pw2" type="password" required autocomplete="new-password"></label><p>Mật khẩu ít nhất 6 ký tự. Đừng dùng mật khẩu của email hay Facebook nha.</p><p>Giáo viên sẽ xem được: lúc bạn học, trò bạn chơi, điểm và từ bạn hay sai. Giáo viên không xem được mật khẩu.</p>`:'<p>Quên mật khẩu thì nhờ giáo viên đặt lại giúp nha.</p>'}<p class="err" role="alert"></p><button class="btn" type="submit">${su?'Tạo tài khoản':'Đăng nhập'}</button></form><p style="text-align:center"><a href="#giao-vien" style="color:var(--mute)">Dành cho giáo viên</a></p>`;
+ $('#t1').onclick=()=>{mode='signup';accountPage()};$('#t2').onclick=()=>{mode='login';accountPage()};
+ onForm('#f',async d=>{if(su&&d.pw!==d.pw2)throw{error:'Hai lần gõ mật khẩu chưa giống nhau'};
+  if(su){const g=load(KEY),u=await api('signup',{name:d.name,pw:d.pw,p:pack()});try{localStorage.removeItem(KEY)}catch{}enter(u,g)}else{const u=await api('login',{name:d.name,pw:d.pw});enter(u,u.p)}location.hash=''})}
+
+/* ---- trang giáo viên ---- */
+const ago=t=>{const m=Math.floor((Date.now()-t)/60000);return m<2?'vừa xong':m<60?`${m} phút trước`:m<1440?`${Math.floor(m/60)} giờ trước`:`${Math.floor(m/1440)} ngày trước`};
+const mins=s=>s<60&&s>0?'dưới 1 phút':`${Math.round(s/60)} phút`;
+const gName=id=>([...GAMES,...GGAMES,...KG].find(g=>g[0]===id)||[,'Trò chơi'])[1];
+const wName=w=>w==='tron-het'?'Trộn hết từ vựng':w==='np-tron'?'Trộn hết ngữ pháp':w==='kj-tron'?'Trộn hết kanji':w==='tu-hay-sai'?'Từ hay sai':([...TOPICS,...GRAMMAR,...KANJI].find(x=>x.id===w)||{name:'Khác'}).name;
+const dayKey=t=>{const d=new Date(t);return`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`};
+async function teacherPage(uid){const head=(t,b='')=>`<div class="top">${b||back('tai-khoan')}<h2 style="overflow-wrap:anywhere">${t}</h2></div>`;if(online!=='ok'){app.innerHTML=head('Trang giáo viên')+offMsg();return}
+ const here=()=>where==='giao-vien'&&!game,fail=e=>{if(!here())return;if(e.status===401)return teacherPage();app.innerHTML=head('Trang giáo viên')+`<div class="empty">${chick('oops')}<p>${esc(e.error||'Mạng trục trặc, tải lại trang nha')}</p></div>`};
+ try{
+ if(uid===undefined){app.innerHTML=head('Trang giáo viên')+'<p>Đang tải...</p>';const st=await api('tstatus');if(!here())return;
+  if(!st.in){app.innerHTML=head('Trang giáo viên')+`<form class="form" id="f"><h3 style="font-size:24px">${st.claimed?'Đăng nhập giáo viên':'Đặt mật khẩu giáo viên'}</h3>${st.claimed?'':'<p>Lần đầu mở trang này. Ai đặt mật khẩu trước thì người đó là giáo viên, nên bạn đặt ngay rồi hãy gửi link cho học sinh.</p>'}<input type="text" name="u" value="giao-vien" autocomplete="username" hidden><label>Mật khẩu<input id="tc-pw" name="pw" type="password" required minlength="${st.claimed?1:8}" maxlength="100" autocomplete="${st.claimed?'current':'new'}-password"></label>${st.claimed?'':'<label>Gõ lại mật khẩu<input id="tc-pw2" name="pw2" type="password" required autocomplete="new-password"></label><p>Ít nhất 8 ký tự. Nhớ ghi lại, vì web không có nút quên mật khẩu cho giáo viên.</p>'}<p class="err" role="alert"></p><button class="btn" type="submit">${st.claimed?'Đăng nhập':'Đặt mật khẩu'}</button></form>`;
+   onForm('#f',async d=>{if(!st.claimed&&d.pw!==d.pw2)throw{error:'Hai lần gõ mật khẩu chưa giống nhau'};await api(st.claimed?'tlogin':'tclaim',{pw:d.pw});teacherPage()});return}
+  const{list}=await api('tlist');if(!here())return;list.sort((a,b)=>b.seen-a.seen);
+  app.innerHTML=head('Học sinh của tui')+(list.length?`<div class="stu">${list.map((x,i)=>`<button data-i="${i}">${chick(i%2?'chick2':'chick')}<span><b>${esc(x.name)}</b><small>Hoạt động ${ago(x.seen)}</small>${x.last?`<small>Gần nhất: ${gName(x.last.g)}, ${wName(x.last.w)}</small>`:'<small>Chưa chơi ván nào</small>'}</span><span class="num"><b>${mins(x.s7)}</b>7 ngày qua<br>${x.n7} ván</span></button>`).join('')}</div>`:`<div class="empty">${chick('chick')}<h2>Chưa có học sinh nào</h2><p>Gửi link web cho học sinh, bấm "Đăng nhập hoặc tạo tài khoản" ở trang đầu là tên sẽ hiện ở đây.</p></div>`)+`<div class="row"><button class="btn alt" id="rf">Tải lại</button><button class="btn alt" id="out">Đăng xuất</button></div>`;
+  $$('[data-i]').forEach(b=>b.onclick=()=>teacherPage(list[b.dataset.i].uid));$('#rf').onclick=()=>teacherPage();$('#out').onclick=async()=>{try{await api('logout',{teacher:true})}catch{}teacherPage()};return}
+ const d=await api('tget',{uid});if(!here())return;const seen=new Set(),ev=d.ev.filter(e=>!seen.has(e.i)&&seen.add(e.i)).sort((a,b)=>b.t-a.t),c=o=>Object.keys(o||{}).length,now=new Date();
+ const days=[...Array(14)].map((_,i)=>{const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()-13+i);const e=ev.filter(x=>dayKey(x.t)===dayKey(t));return{l:`${t.getDate()}/${t.getMonth()+1}`,m:e.reduce((a,x)=>a+x.s,0)}}),mx=Math.max(...days.map(x=>x.m),60);
+ const bad=Object.keys(d.p.bad||{}).map(w=>byW[w]).filter(Boolean),by={};for(const e of ev){const o=by[e.w]??={n:0,sc:0,q:0,s:0};o.n++;if(!/card/.test(e.g)){o.sc+=e.sc;o.q+=e.n}o.s+=e.s}
+ const groupsD=[];for(const e of ev.slice(0,120)){const k=dayKey(e.t);if(groupsD.at(-1)?.k!==k)groupsD.push({k,t:e.t,l:[]});groupsD.at(-1).l.push(e)}
+ app.innerHTML=head(esc(d.name),`<button class="round" id="bk" aria-label="Về danh sách"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>`)+`<p style="margin-top:0">Hoạt động ${ago(d.seen)}, tạo tài khoản ${new Date(d.t).toLocaleDateString('vi-VN')}</p>
+ <div class="tiles4"><div><b>${c(d.p.ok)}/${ALL.length}</b>từ vựng đúng</div><div><b>${c(d.p.gok)}</b>câu ngữ pháp đúng</div><div><b>${c(d.p.kok)}</b>kanji, từ kanji đúng</div><div><b>${bad.length}</b>từ đang yếu</div></div>
+ <h2>Số phút học 14 ngày qua</h2><div class="days">${days.map((x,i)=>`<div><i style="height:${x.m/mx*100}%"></i><span>${x.m?Math.max(1,Math.round(x.m/60)):''}</span><small>${i%2?x.l:'&nbsp;'}</small></div>`).join('')}</div>
+ <h2>Đã học những gì</h2>${ev.length?`<ul class="log">${Object.entries(by).sort((a,b)=>b[1].s-a[1].s).slice(0,12).map(([w,o])=>`<li><b>${esc(wName(w))}</b><span>${o.q?`đúng ${Math.round(o.sc/o.q*100)}%`:'xem thẻ'}</span><small>${o.n} ván, ${mins(o.s)}</small></li>`).join('')}</ul>`:'<p>Chưa chơi ván nào.</p>'}
+ ${bad.length?`<h2>Từ đang yếu, nên ôn</h2><ul class="words">${bad.slice(0,40).map(li).join('')}</ul>`:''}
+ ${groupsD.length?`<h2>Nhật ký</h2>${groupsD.map(g=>`<ul class="log"><h3>${new Date(g.t).toLocaleDateString('vi-VN',{weekday:'long',day:'numeric',month:'numeric'})}</h3>${g.l.map(e=>`<li><b>${gName(e.g)}: ${esc(wName(e.w))}</b><span>${/card/.test(e.g)?`${e.n} thẻ`:`${e.sc}/${e.n}`}</span><small>${new Date(e.t).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})}, ${mins(e.s)}${e.f?'':', thoát giữa chừng'}</small>${e.m.length?`<small>Sai: <span class="jp">${e.m.map(esc).join('、')}</span></small>`:''}</li>`).join('')}</ul>`).join('')}`:''}
+ <h2>Quản lý tài khoản</h2><form class="form" id="f" style="margin:0 0 14px"><label>Đặt mật khẩu mới cho học sinh<input id="rs-pw" name="pw" type="text" required minlength="6" maxlength="100" autocomplete="off"></label><p class="err" role="alert"></p><button class="btn alt" type="submit">Đặt lại mật khẩu</button></form><div class="row" style="justify-content:flex-start"><button class="btn alt" id="del">Xóa tài khoản này</button></div>`;scrollTo(0,0);
+ $('#bk').onclick=()=>teacherPage();onForm('#f',async x=>{await api('treset',{uid,pw:x.pw});$('#f .err').textContent='Đã đổi. Học sinh cần đăng nhập lại bằng mật khẩu mới.';$('#rs-pw').value=''});
+ $('#del').onclick=async e=>{const b=e.currentTarget;if(!b.dataset.y){b.dataset.y=1;b.textContent='Bấm lần nữa để xóa hẳn, không lấy lại được';return}try{await api('tdel',{uid});teacherPage()}catch(x){fail(x)}};
+ }catch(e){fail(e)}}
+
 /* ---- các trang ---- */
 const li=w=>w.g?`<li><div><span class="jp" style="line-height:1.9">${ruby(w.jp)}</span>${w.vi}</div></li>`:`<li>${w.pic?`<img src="${PICS[w.pic]}" alt="" loading="lazy">`:''}<div><span class="jp">${w.w}</span><small>${w.kanji?w.r+' · ':''}${romaji(w.r)}</small>${w.vi}</div>${ear(w)}</li>`;
 const sound=()=>`<button class="round${S.mute?' off':''}" id="mute" aria-pressed="${!S.mute}" aria-label="Tiếng hiệu ứng"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>${S.mute?'<path d="M3 3l18 18"/>':''}</svg></button>`;
@@ -2886,7 +2953,7 @@ const gameList=(G=GAMES,can=playable)=>`<div class="games">${G.filter(g=>can(g[0
 const back=to=>`<button class="round" data-go="${to}" aria-label="Quay lại"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>`;
 const COL=['#ffe27a','#ffb9cb','#c3e393','#bfe6fa','#ffd9a8','#dccbf7'];const groups=L=>[...new Set(L.map(x=>x.group))].map(n=>[n,L.filter(x=>x.group===n)]);
 const known=ws=>ws.filter(w=>S.ok[w.w]).length;
-function route(){clean();synth?.cancel();game=null;where=location.hash.slice(1);const T=TOPICS.find(t=>t.id===where),G=GRAMMAR.find(g=>g.id===where),VIEWS=['tu-vung','ngu-phap','np-tron','kanji','kj-tron','tron-het','so-tu','tu-hay-sai'];const K=KANJI.find(g=>g.id===where);if(!T&&!G&&!K&&!VIEWS.includes(where))where='';
+function route(){logGame();clean();synth?.cancel();game=null;where=location.hash.slice(1);const T=TOPICS.find(t=>t.id===where),G=GRAMMAR.find(g=>g.id===where),VIEWS=['tu-vung','ngu-phap','np-tron','tai-khoan','giao-vien','kanji','kj-tron','tron-het','so-tu','tu-hay-sai'];const K=KANJI.find(g=>g.id===where);if(!T&&!G&&!K&&!VIEWS.includes(where))where='';
  const tab=T||where==='tron-het'?'tu-vung':G||where==='np-tron'?'ngu-phap':K||where==='kj-tron'?'kanji':where;
  $('#nav').hidden=false;$('#hero').hidden=!!where;$$('#nav button').forEach(b=>b.dataset.go===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
  pool=T?WORDS.filter(w=>w.t===where):where==='tu-hay-sai'?ALL.filter(w=>S.bad[w.w]):ALL;gpool=G?[G]:GRAMMAR;kpool=K?K.list:KALL;if(K||where==='kj-tron')pool=kwords(kpool);
@@ -2901,6 +2968,8 @@ function route(){clean();synth?.cancel();game=null;where=location.hash.slice(1);
  else if(where==='ngu-phap')app.innerHTML=`<div class="top"><h2>Ngữ pháp theo mẫu câu</h2>${sound()}</div><button class="btn mixbtn" data-go="np-tron">Trộn hết ${GRAMMAR.length} mẫu</button>${groups(GRAMMAR).map(([n,gs])=>`<h2>${n}</h2><div class="grams">${gs.map(g=>{const i=GRAMMAR.indexOf(g);return`<button class="gram" data-go="${g.id}" style="--c:${g.color}"><b>${g.name}</b><span class="jp">${ruby(g.form)}</span><small>${g.mean}</small><small>Đúng ${gd[i][0]}/${gd[i][1]} câu</small><span class="bar" style="display:block"><i style="width:${gd[i][0]/gd[i][1]*100}%"></i></span></button>`}).join('')}</div>`).join('')}`;
  else if(where==='np-tron')app.innerHTML=`<div class="top">${back('ngu-phap')}<h2>Trộn hết ngữ pháp</h2>${sound()}</div>${gameList(GGAMES,gPlayable)}`;
  else if(G)app.innerHTML=`<div class="top">${back('ngu-phap')}<h2>${G.name}</h2>${sound()}</div><div class="lesson" style="--c:${G.color}"><div class="f jp">${ruby(G.form)}</div><p class="m">${G.mean}</p><p class="n">${G.note}</p><ul>${G.ex.map(e=>`<li><div><span class="jp">${ruby(e[0])}</span>${e[1]}</div>${isSent(e)?ear({w:'câu ví dụ',r:plain(e[0])}):''}</li>`).join('')}</ul></div><h2>Chơi thử nè</h2>${gameList(GGAMES,gPlayable)}`;
+ else if(where==='tai-khoan')accountPage();
+ else if(where==='giao-vien')teacherPage();
  else if(where==='so-tu'){app.innerHTML=`<div class="top"><h2>Sổ từ (${ALL.length} từ)</h2></div><input class="search" id="find" type="search" placeholder="Tìm tiếng Nhật, romaji hoặc nghĩa" aria-label="Tìm từ"><div id="list"></div>`;const f=$('#find'),bare=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'),show=()=>{const q=bare(f.value.trim());$('#list').innerHTML=TOPICS.map(t=>{const ws=WORDS.filter(w=>w.t===t.id&&(!q||[w.w,w.r,romaji(w.r),w.vi].some(x=>bare(x).includes(q))));return ws.length?`<details class="sec"${q?' open':''}><summary>${t.name} <small>${ws.length} từ</small></summary><ul class="words">${ws.map(li).join('')}</ul></details>`:''}).join('')||`<div class="empty">${chick('oops')}<p>Hông thấy từ này, thử gõ khác nha</p></div>`};f.oninput=show;show()}
  else if(!pool.length)app.innerHTML=`<div class="top"><h2>Từ hay sai</h2></div><div class="empty">${chick('chick2')}<h2>Sạch bong kin kít!</h2><p>Từ nào bạn trả lời sai sẽ nằm ở đây để ôn lại.</p><div class="row"><button class="btn" data-go="tu-vung">Đi chơi game</button></div></div>`;
  else app.innerHTML=`<div class="top">${where==='tu-hay-sai'?'':back('tu-vung')}<h2>${T?T.name:where==='tron-het'?'Trộn hết các chủ đề':'Từ hay sai'}</h2>${sound()}</div>${where==='tu-hay-sai'?'<p>Trả lời đúng mỗi từ 2 lần là từ đó rời khỏi đây.</p>':''}${gameList()}${where==='tron-het'?'':`<h2>${pool.length} từ trong phần này</h2><ul class="words">${pool.map(li).join('')}</ul>`}`;
@@ -2908,7 +2977,7 @@ function route(){clean();synth?.cancel();game=null;where=location.hash.slice(1);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-game],[data-say],[data-k1]');if(!b)return;if(b.dataset.say)return speak(b.dataset.say);if(b.dataset.k1)return start('kcard',KALL.find(k=>k.k===b.dataset.k1));if(b.dataset.game)return start(b.dataset.game);const g=b.dataset.go;if(location.hash.slice(1)===g)route();else location.hash=g});
 addEventListener('hashchange',route);
 addEventListener('keydown',e=>{if(!game||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape')return route();if(/^[1-4]$/.test(e.key)&&['cloze','reading','picture','listen','speed','gconj','kmean','kfind','kparts','kread','kspell','gcloze','gright','gform'].includes(game.id)&&!$('.fb')){const b=$$('.opt')[e.key-1];if(b&&!b.disabled)b.click()}});
-route();
+route();boot();
 }
 </script>
 </body>
